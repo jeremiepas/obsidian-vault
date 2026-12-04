@@ -1,0 +1,65 @@
+cabal-version:      3.0
+name:               obsidian-vault
+-- Package Versioning Policy (https://pvp.haskell.org): A.B.C.D. A.B changes when the API breaks,
+-- C when something is added, D for a fix. The released version equals the tag without its `v`.
+version:            0.1.0.0
+synopsis:           Read and write Obsidian notes and JSON Canvas documents
+description:
+  Read and write Obsidian vault files. Obsidian.Markdown reads the YAML front-matter,
+  splits a note at ATX headings and finds wikilinks and tags. Obsidian.Canvas decodes
+  and encodes JSON Canvas documents with a strict codec.
+  .
+  See the README at <https://github.com/jeremiepas/obsidian-vault#readme> for an introduction.
+homepage:           https://github.com/jeremiepas/obsidian-vault
+bug-reports:        https://github.com/jeremiepas/obsidian-vault/issues
+license:            MIT
+license-file:       LICENSE
+author:             jeremie de pas
+maintainer:         jeremiepas@users.noreply.github.com
+copyright:          2026 jeremie de pas
+category:           Text
+build-type:         Simple
+tested-with:        GHC ==9.8.4 || ==9.10.3 || ==9.12.2
+extra-doc-files:    README.md
+                    CHANGELOG.md
+extra-source-files: test/fixtures/canvas/*.canvas
+
+source-repository head
+  type:     git
+  location: https://github.com/jeremiepas/obsidian-vault.git
+
+common shared
+  default-language:   GHC2021
+  default-extensions: DerivingStrategies
+                      LambdaCase
+                      OverloadedStrings
+  ghc-options:        -Wall -Wcompat -Wincomplete-uni-patterns -Wincomplete-record-updates
+                      -Wredundant-constraints -Wmissing-export-lists
+
+library
+  import:           shared
+  hs-source-dirs:   src
+  exposed-modules:  Obsidian.Canvas
+                    Obsidian.Markdown
+  build-depends:    aeson >=2.2 && <2.4
+                  , base >=4.19 && <5
+                  , bytestring >=0.11 && <0.13
+                  , containers >=0.6 && <0.8
+                  , scientific >=0.3 && <0.4
+                  , text >=2.0 && <2.2
+                  , vector >=0.13 && <0.14
+                  , yaml >=0.11 && <0.12
+
+test-suite spec
+  import:           shared
+  type:             exitcode-stdio-1.0
+  hs-source-dirs:   test
+  main-is:          Spec.hs
+  other-modules:    Obsidian.CanvasSpec
+                    Obsidian.MarkdownSpec
+  ghc-options:      -threaded
+  build-depends:    base >=4.19 && <5
+                  , hspec >=2.10 && <3
+                  , obsidian-vault >=0.1 && <0.2
+                  , QuickCheck >=2.14 && <3
+                  , text >=2.0 && <2.2

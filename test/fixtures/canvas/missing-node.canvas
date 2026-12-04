@@ -1,0 +1,20 @@
+{
+  "nodes": [
+    {
+      "id": "title",
+      "type": "text",
+      "text": "Example canvas",
+      "x": 0,
+      "y": 0,
+      "width": 400,
+      "height": 120
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-missing",
+      "fromNode": "title",
+      "toNode": "s9"
+    }
+  ]
+}

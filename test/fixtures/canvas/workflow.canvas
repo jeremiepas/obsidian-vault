@@ -1,0 +1,97 @@
+{
+  "nodes": [
+    {
+      "id": "title",
+      "type": "text",
+      "text": "Example canvas",
+      "x": 0,
+      "y": 0,
+      "width": 400,
+      "height": 120
+    },
+    {
+      "id": "s0",
+      "type": "text",
+      "text": "First step",
+      "x": 0,
+      "y": 200,
+      "width": 200,
+      "height": 100
+    },
+    {
+      "id": "g_route",
+      "type": "text",
+      "text": "Route gate",
+      "x": 250,
+      "y": 200,
+      "width": 200,
+      "height": 100
+    },
+    {
+      "id": "s1",
+      "type": "text",
+      "text": "Second step",
+      "x": 0,
+      "y": 350,
+      "width": 200,
+      "height": 100
+    },
+    {
+      "id": "g_review",
+      "type": "text",
+      "text": "Review gate",
+      "x": 250,
+      "y": 350,
+      "width": 200,
+      "height": 100
+    },
+    {
+      "id": "s2",
+      "type": "text",
+      "text": "Third step",
+      "x": 0,
+      "y": 500,
+      "width": 200,
+      "height": 100
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0-1",
+      "fromNode": "s0",
+      "toNode": "s1",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e1-2",
+      "fromNode": "s1",
+      "toNode": "s2",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "e2-0",
+      "fromNode": "s2",
+      "toNode": "s0",
+      "fromSide": "left",
+      "toSide": "left",
+      "label": "loop"
+    },
+    {
+      "id": "e-s0-route",
+      "fromNode": "s0",
+      "toNode": "g_route",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "first"
+    },
+    {
+      "id": "e-s1-review",
+      "fromNode": "s1",
+      "toNode": "g_review",
+      "fromSide": "right",
+      "toSide": "left"
+    }
+  ]
+}
