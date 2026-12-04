@@ -30,6 +30,7 @@ module Obsidian.Markdown
 import Data.Aeson (Value (..))
 import Data.Aeson.KeyMap qualified as KM
 import Data.Char (isAlphaNum, isControl, isDigit, isSpace)
+import Data.List qualified as List
 import Data.Maybe (isJust, isNothing)
 import Data.Set (Set)
 import Data.Set qualified as Set
@@ -106,7 +107,7 @@ data RawSection = RawSection
 -- a fenced code block (@\`\`\`@ or @~~~@) is never a heading, and a fence that is never closed stays
 -- open to the end of the lines.
 splitSections :: [Text] -> [RawSection]
-splitSections = finish . foldl' step (Nothing, [])
+splitSections = finish . List.foldl' step (Nothing, [])
   where
     -- State: the open fence, and the sections so far, the current one first with its lines reversed.
     step :: (Maybe Fence, [RawSection]) -> Text -> (Maybe Fence, [RawSection])
