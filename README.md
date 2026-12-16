@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/jeremiepas/obsidian-vault/actions/workflows/ci.yml/badge.svg)](https://github.com/jeremiepas/obsidian-vault/actions/workflows/ci.yml)
 [![Hackage](https://img.shields.io/hackage/v/obsidian-vault.svg)](https://hackage.haskell.org/package/obsidian-vault)
+[![hackage.avionix](https://img.shields.io/endpoint?url=https%3A%2F%2Fgithub.com%2Fjeremiepas%2Fobsidian-vault%2Freleases%2Flatest%2Fdownload%2Fhackage-avionix.json)](https://hackage.avionix.space/package/obsidian-vault)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Read and write Obsidian vault files: front-matter, sections, wikilinks and JSON Canvas.
